@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv and Python
-        uses: tsilva/.github/.github/actions/setup-python-uv@main
+        uses: tsilva/.github/.github/actions/setup-python-uv@0d7fb4df43260b3199338964574d95c6da400ab7
         with:
           python-version: "3.12"
           uv-python: "true"
