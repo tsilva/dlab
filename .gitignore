@@ -96,4 +96,6 @@ reports/*
 Thumbs.db
 .idea/
 .vscode/
+/INBOX.md
+/.local/repo-inbox/
 /.internal/

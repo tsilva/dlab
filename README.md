@@ -147,3 +147,8 @@ Remote providers receive the project source needed to import `src`, dependency m
 ## Architecture
 
 ![Project architecture diagram](./architecture.png)
+
+
+## License
+
+[MIT License](LICENSE).

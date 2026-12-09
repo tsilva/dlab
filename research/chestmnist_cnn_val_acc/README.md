@@ -75,3 +75,7 @@ Prepared SkyPilot command:
 Before launching from this machine, make sure the SkyPilot client is connected
 to a live API server; the current client may need `sky api logout` and
 `sky api start --host 127.0.0.1`.
+
+## License
+
+[MIT License](../../LICENSE).

@@ -16,3 +16,7 @@ Filtered W&B saved views:
 - Minimal gradient debug: https://wandb.ai/tsilva/dlab?nw=9vgagpvrpzk
 - Gradient diagnostics: https://wandb.ai/tsilva/dlab?nw=hg8un7imhgn
 - Sweep comparison: https://wandb.ai/tsilva/dlab?nw=hyja0yk5qto
+
+## License
+
+[MIT License](../../LICENSE).

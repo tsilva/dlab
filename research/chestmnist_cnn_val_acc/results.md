@@ -1,6 +1,10 @@
-# Results
+# ChestMNIST research notes
 
-## Current Status
+Recorded experiment date: 2026-06-19. Documentation review: 2026-10-27.
+The selections and rankings below describe the recorded comparison. This review
+did not query W&B, run evaluation, or determine a current best checkpoint.
+
+## Recorded findings — 2026-06-19
 
 Phase 1, validation-only seed confirmation, and focused threshold follow-ups
 are complete as of 2026-06-19. The selected validation-accuracy config is a
@@ -30,7 +34,7 @@ Selected validation-only result:
 |---|---:|---:|---:|
 | [ujafqz39](https://wandb.ai/tsilva/dlab/runs/ujafqz39) | 0.949894 | 0.158365 | 0.004380 |
 
-This phase-4 result is the current best W&B-ranked validation-accuracy run
+This phase-4 result was the highest W&B-ranked validation-accuracy run in the recorded comparison
 after refreshing `36` finished runs. It beats the previous best single run
 ([cfkcjq98](https://wandb.ai/tsilva/dlab/runs/cfkcjq98), `val_acc=0.949735`)
 and the threshold-`0.5` three-seed confirmed mean (`0.949607`).
@@ -71,8 +75,8 @@ Offline exact-threshold tuning over the top confirmed checkpoints then found
 that the seed-`2024` dropout-`0`, weight-decay-`3e-05` checkpoint improved at
 threshold `0.5358771681785583`. Re-running that setting through the normal
 validation-only W&B evaluation path on SkyPilot `ssh/beast2` produced
-[ujafqz39](https://wandb.ai/tsilva/dlab/runs/ujafqz39), the current best ranked
-run at `val_acc=0.949894`.
+[ujafqz39](https://wandb.ai/tsilva/dlab/runs/ujafqz39), the highest-ranked
+run in that comparison at `val_acc=0.949894`.
 
 Important caveat: ChestMNIST is multi-label and raw validation accuracy is
 dominated by negative labels. The confirmed winner's positive prediction rate
@@ -94,7 +98,9 @@ The MedMNIST public benchmark reports ChestMNIST ACC around `0.947` for
 ResNet-18 at 28px resolution. This is a useful sanity target, not a selection
 criterion; this project selects only from local validation evidence.
 
-## Next Decision Gate
+## Proposed follow-up at the time
 
-Selection by validation accuracy is complete. The next gate is a held-out test
-audit for the selected config only, if explicitly approved.
+The record considered selection by validation accuracy complete and proposed a
+held-out test audit for the selected config only, subject to explicit approval.
+It reports no result for that proposed audit; this documentation review does not
+establish whether later work executed it.

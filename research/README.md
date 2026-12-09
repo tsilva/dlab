@@ -34,3 +34,7 @@ stores:
 Large checkpoint binaries should not be committed to Git. Keep local checkpoint
 copies under `checkpoints/` only as a cache/archive; W&B Artifacts are the
 durable store.
+
+## License
+
+[MIT License](../LICENSE).

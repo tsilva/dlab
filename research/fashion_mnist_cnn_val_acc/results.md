@@ -1,9 +1,15 @@
-# Results
+# Fashion-MNIST research notes
+
+Source-document snapshot: 2026-08-14, commit
+`e91a8782c07fe18d1388f2b093f571810502cf23`. Original measurement dates were not
+recorded in this file. Documentation review: 2026-10-27; no W&B refresh,
+training or evaluation was performed. These notes preserve the pre-sweep evidence
+and proposals rather than a live experiment status.
 
 ## Incumbent Before Val-Acc Selection Sweep
 
-W&B evidence from the existing Fashion-MNIST CNN studies shows the current
-incumbent family is the shallow/wide CNN with `[64, 128, 256]` channels,
+The recorded W&B evidence from the Fashion-MNIST CNN studies identified the
+incumbent family as the shallow/wide CNN with `[64, 128, 256]` channels,
 cosine schedule, EMA, label smoothing `0.02`, and random affine augmentation.
 
 | Variant | Seeds | Mean Val Acc | Std | Best Val Acc | Mean Val Loss |
@@ -28,11 +34,12 @@ deep variants did not beat the shallow/wide family; the worst no-BN deep runs
 collapsed to chance-level accuracy with loss near `log(10)`, which indicates an
 optimization or gradient-flow failure rather than ordinary overfitting.
 
-The next useful search neighborhood is therefore selection and regularization
-around the proven shallow/wide architecture, not adding more depth.
+The diagnosis proposed selection and regularization around the observed
+shallow/wide family as the next search neighborhood, rather than more depth.
 
-## Next Decision Gate
+## Proposed follow-up at the time
 
-Run `001_wide_cnn_val_acc_selection`, then rank by mean validation accuracy
-across seeds. Use validation loss only as a tie-breaker. Do not run test
-evaluation until one validation winner is selected.
+The proposal was to run `001_wide_cnn_val_acc_selection`, rank by mean validation
+accuracy across seeds, use validation loss only as a tie-breaker, and defer test
+evaluation until a validation winner was selected. This record contains no
+results for that proposed sweep and does not establish whether later work ran it.

@@ -125,39 +125,14 @@ When running training experiments on Modal:
 - Rely on durable checkpoint resume support for preemptions instead of switching
   to nonpreemptible execution.
 
-## Current Best Experiments
+## Research evidence
 
-Best CIFAR-10 validation setup so far, as of 2026-05-30:
-
-- Model: Wide ResNet WRN-28-10.
-- Recipe: AdamW, `lr=0.0003`, `batch_size=128`, cosine schedule, label
-  smoothing `0.05`, mixup `0.2`, medium color jitter, RandAugment `N=1/M=7`,
-  CutMix `alpha=1.0` on `p=0.5` of batches with MixUp fallback on the rest,
-  early stopping/checkpoint selection by best validation loss.
-- Config basis:
-  `configs/experiment/local/cifar10_wrn28_10_aug_cosine75_ls005_jitter_medium_randaug_n1_m7_earlystop_mixup02_cutmix05_errors.yaml`
-  with `configs/model/wide_resnet.yaml`.
-- W&B sweep comparison: https://wandb.ai/tsilva/dlab/sweeps/oqqnf2am
-- Confirmed seeds:
-  - Seed `1337`, run `i74h6ia5`: selected val acc `0.9580`, selected val
-    loss `0.4114`, validation errors `210`.
-  - Seed `2024`, run `gbjs85ip`: selected val acc `0.9486`, selected val
-    loss `0.4372`, validation errors `257`.
-  - Seed `9001`, run `shhjijpo`: selected val acc `0.9624`, selected val
-    loss `0.4080`, validation errors `188`.
-- Three-seed mean selected validation accuracy is about `0.9563`, mean selected
-  validation loss is about `0.4189`, and mean validation errors are about
-  `218.3`.
-- This beat the prior WRN-28-10 MixUp-only incumbent at about `0.9485` mean
-  selected validation accuracy, `0.4283` mean selected validation loss, and
-  `257.7` mean validation errors. The same sweep's light RandomErasing arm
-  reached about `0.9513` mean selected validation accuracy, `0.4223` mean
-  selected validation loss, and `243.0` mean validation errors, so CutMix is the
-  stronger current recipe.
-
-When resuming CIFAR-10 work, treat this WRN-28-10 recipe as the incumbent best
-unless newer W&B runs explicitly beat it on selected validation loss/accuracy
-across comparable seeds.
+Use the dated records under `research/` for experiment results, checkpoint
+identities, selection rationale and proposed follow-ups. The
+[CIFAR-10 results](research/cifar10_beat_baseline/results.md#2026-05-30-recorded-cifar-10-validation-comparison)
+preserve the former experiment snapshot from these instructions. Before choosing
+a continuation baseline, inspect the relevant recorded evidence and comparable
+later runs; historical winners do not establish the latest ranking.
 
 ## Hugging Face Publishing
 

@@ -14,3 +14,7 @@ Use `run.project: cifar10_beat_baseline` on new configs so W&B runs can be
 filtered by this milestone. Keep `run.study` aligned to the numbered experiment
 folder when practical, while preserving the generated dlab run name as the
 artifact cross-reference key.
+
+## License
+
+[MIT License](../../LICENSE).

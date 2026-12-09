@@ -52,3 +52,7 @@ Prepared SkyPilot sweep:
     --secret WANDB_API_KEY
 )
 ```
+
+## License
+
+[MIT License](../../LICENSE).
