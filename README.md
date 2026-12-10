@@ -17,7 +17,7 @@ Install the locked environment and run a local MNIST debug pass:
 ```bash
 git clone https://github.com/tsilva/dlab.git
 cd dlab
-uv sync --locked --no-config --exclude-newer '7 days' --exclude-newer-package=hydra-core=2026-10-25T13:42:23Z --extra dev
+uv sync --locked --no-config --exclude-newer '24 hours' --extra dev
 ```
 
 ```bash

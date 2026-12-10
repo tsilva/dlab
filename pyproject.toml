@@ -50,7 +50,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.uv]
-exclude-newer = "7 days"
+exclude-newer = "24 hours"
 constraint-dependencies = [
   "soupsieve>=4.0",
   "mistralai!=2.4.6",
@@ -60,8 +60,3 @@ constraint-dependencies = [
   "dnspython>=2.9.2",
 ]
 environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
-
-# Approved on 2026-10-28 for exactly hydra-core 1.3.8 (GHSA-wf6j-7hvr-gr93).
-# This cutoff admits the reviewed artifacts, not subsequent Hydra releases.
-[tool.uv.exclude-newer-package]
-hydra-core = "2026-10-25T13:42:23Z"
