@@ -6,6 +6,12 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/dlab/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/dlab/ci.yml?branch=main&amp;label=CI" alt="CI workflow status on main" /></a>
+  <a href="https://github.com/tsilva/dlab/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-blue" alt="Python 3.12" /></a>
+  <a href="https://github.com/tsilva/dlab/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 dlab runs controlled deep-learning experiments from Hydra configs. It includes
 PyTorch Lightning recipes for classifiers and autoencoders on MNIST,
 Fashion-MNIST, and CIFAR-10.
